@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My Valentine 💙</title>
+
+<style>
+body{
+  margin:0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg,#ffffff,#dbeeff);
+  text-align:center;
+  overflow:hidden;
+  color:#03396c;
+}
+
+.page{
+  display:none;
+  height:100vh;
+  padding:40px;
+}
+
+.active{display:block;}
+
+h1{
+  margin-top:120px;
+  font-size:2.4rem;
+}
+
+p{
+  font-size:1.2rem;
+  max-width:600px;
+  margin:20px auto;
+}
+
+button{
+  padding:15px 35px;
+  font-size:1.1rem;
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+  margin:20px;
+}
+
+#yesBtn{
+  background:#0077cc;
+  color:white;
+}
+
+#noBtn{
+  background:#ccc;
+  position:absolute;
+}
+
+/* hearts */
+.heart{
+  position:absolute;
+  color:#ff4d6d;
+  font-size:20px;
+  animation:float 6s linear infinite;
+}
+
+@keyframes float{
+  0%{transform:translateY(0);opacity:0}
+  50%{opacity:1}
+  100%{transform:translateY(-800px);opacity:0}
+}
+
+/* roses */
+.rose{
+  position:absolute;
+  font-size:2.5rem;
+  animation:float 8s infinite ease-in-out;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+  <h1>Hey <span style="color:#0077cc;">BUD</span> 💙</h1>
+  <p>
+    I’ve been smiling a little extra lately…  
+    and the reason is YOU 🤍!! Sorry for all bad pick up lines 😔
+  </p>
+
+  <h2>Will you be my Valentine? 🌹</h2>
+
+  <button id="yesBtn" onclick="nextPage(2)">Yes 💖</button>
+  <button id="noBtn" onmouseover="runAway()">No 🙈</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+  <h1>Here’s your gift 🎁</h1>
+  <p>
+    You’re not just my Valentine,  
+    you’re my comfort, my smile, my peace 💙
+  </p>
+  <div style="font-size:4rem;">💝</div>
+  <button id="yesBtn" onclick="nextPage(3)">Open it 💙</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+  <h1>Happy Rose Day my luv 🤍💙</h1>
+  <p>
+    White roses for your pure heart 🤍  
+    Blue roses for how rare and special you are 💙  
+    I choose you. Always.
+    You are my white rose bud.
+  </p>
+</div>
+
+<!-- MUSIC -->
+<audio controls loop>
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function nextPage(n){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page'+n).classList.add('active');
+
+  if(n===3){
+    roses();
+  }
+}
+
+function runAway(){
+  const btn=document.getElementById('noBtn');
+  btn.style.left=Math.random()*80+'vw';
+  btn.style.top=Math.random()*80+'vh';
+}
+
+function hearts(){
+  setInterval(()=>{
+    const h=document.createElement('div');
+    h.className='heart';
+    h.innerHTML='❤️';
+    h.style.left=Math.random()*100+'vw';
+    h.style.bottom='0px';
+    h.style.fontSize=(15+Math.random()*20)+'px';
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+  },300);
+}
+hearts();
+
+function roses(){
+  for(let i=0;i<25;i++){
+    const r=document.createElement('div');
+    r.className='rose';
+    r.innerHTML=Math.random()>0.5?'🤍🌹':'💙🌹';
+    r.style.left=Math.random()*100+'vw';
+    r.style.bottom='-50px';
+    document.body.appendChild(r);
+    setTimeout(()=>r.remove(),9000);
+  }
+}
+</script>
+
+</body>
+</html>
+
+#index.html
